@@ -1,0 +1,49 @@
+.CustomAccordion {
+    border: 1px solid grey;
+    border-radius: 7px;
+    overflow: hidden;
+    width: 100%;
+    font-size: larger;
+}
+
+.CustomAccordion details {
+    min-height: 25px;
+    border-bottom: 1px solid grey;
+}
+
+.CustomAccordion details:last-child {
+    border-bottom: none;
+}
+
+.CustomAccordion details div {
+    width: 100%;
+    border-top: 1px solid grey;
+}
+
+.CustomAccordion details>* {
+    padding: 10px;
+}
+
+.CustomAccordion details:open summary {
+    background-color: rgb(239, 239, 239);
+}
+
+/* smooth transition */
+:root {
+    interpolate-size: allow-keywords;
+}
+
+details::details-content {
+    block-size: 0;
+    opacity: 0;
+
+    transition-property: block-size, content-visibility, opacity;
+    transition-duration: .3s;
+    transition-behavior: allow-discrete;
+}
+
+details[open]::details-content {
+    opacity: 1;
+    block-size: auto;
+    block-size: calc-size(auto, size);
+}
